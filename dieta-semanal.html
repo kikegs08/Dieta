@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dieta semanal antiinflamatoria (BCN · agosto)</title>
+<style>
+  :root{--primary:#16a34a;--bg:#f8fafc;--card:#ffffff;--muted:#64748b}
+  html,body{margin:0;padding:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;color:#0f172a}
+  .wrap{max-width:1000px;margin:24px auto;padding:0 16px}
+  h1{font-size:clamp(22px,4vw,30px);margin:0 0 12px}
+  .subtitle{color:var(--muted);margin-bottom:18px}
+  .grid{display:grid;gap:16px}
+  .two{grid-template-columns:1.2fr 1fr}
+  @media (max-width:900px){.two{grid-template-columns:1fr}}
+  .card{background:var(--card);border-radius:16px;box-shadow:0 6px 24px rgba(2,6,23,.06);padding:16px}
+  details{background:var(--card);border-radius:14px;padding:10px 12px;border:1px solid #e2e8f0}
+  summary{cursor:pointer;font-weight:600}
+  .chk label{display:flex;align-items:center;gap:10px;padding:6px 4px;border-radius:10px}
+  .chk input{width:18px;height:18px}
+  .done{text-decoration:line-through;color:var(--muted)}
+  .kicker{font-size:12px;color:var(--muted)}
+  .pill{display:inline-block;background:#dcfce7;color:#065f46;font-weight:600;font-size:12px;padding:2px 8px;border-radius:999px;margin-left:8px}
+  table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:14px}
+  th,td{border:1px solid #e2e8f0;padding:10px;text-align:center}
+  th{background:#16a34a;color:white}
+  td a{font-weight:600;color:#065f46;text-decoration:none}
+  td a:hover{text-decoration:underline}
+  .legend{font-size:12px;color:var(--muted);margin-top:8px}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .btn{border:1px solid #d1d5db;background:white;border-radius:10px;padding:6px 10px;cursor:pointer}
+  .btn.primary{background:var(--primary);color:white;border-color:var(--primary)}
+  .modal{position:fixed;inset:0;background:rgba(2,6,23,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+  .modal.open{display:flex}
+  .dialog{background:white;max-width:720px;width:100%;border-radius:16px;box-shadow:0 12px 40px rgba(2,6,23,.25);overflow:hidden}
+  .dialog header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#f1f5f9}
+  .dialog h3{margin:0;font-size:18px}
+  .dialog .body{padding:16px;max-height:70vh;overflow:auto}
+  .dialog h4{margin:14px 0 8px}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:2px 8px;font-size:12px;margin-right:6px}
+  ol{padding-left:22px}
+  footer.small{font-size:12px;color:#64748b;margin-top:10px}
+  .note{font-size:12px;color:#334155;background:#e2e8f0;border-radius:10px;padding:8px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Dieta semanal antiinflamatoria</h1>
+  <div class="subtitle">Adaptada a tu perfil (40 años, 190 cm, 97 kg), objetivos: <strong>desinflamar</strong> y <strong>reducir grasa abdominal</strong>. Temporada: <strong>agosto en Barcelona</strong>. Sin brócoli y único pescado: <strong>salmón estilo sushi</strong>.</div>
+
+  <div class="grid two">
+    <section class="card">
+      <h2>🧺 Lista de la compra (con checkbox)</h2>
+      <div class="controls">
+        <button class="btn" id="markAll">Marcar todo</button>
+        <button class="btn" id="unmarkAll">Desmarcar todo</button>
+      </div>
+
+      <details open>
+        <summary>Proteínas magras <span class="pill" id="cnt-prot"></span></summary>
+        <div class="chk" id="proteinas"></div>
+      </details>
+
+      <details>
+        <summary>Verduras y hortalizas de temporada <span class="pill" id="cnt-ver"></span></summary>
+        <div class="chk" id="verduras"></div>
+      </details>
+
+      <details>
+        <summary>Frutas de temporada <span class="pill" id="cnt-fru"></span></summary>
+        <div class="chk" id="frutas"></div>
+      </details>
+
+      <details>
+        <summary>Granos, legumbres y extras antiinflamatorios <span class="pill" id="cnt-oth"></span></summary>
+        <div class="chk" id="otros"></div>
+      </details>
+      <div class="legend">Consejo: prioriza <strong>AOVE</strong>, cocina a la plancha/horno/airfryer y evita fritos, azúcares y alcohol esta semana.</div>
+    </section>
+
+    <section class="card">
+      <h2>🗓️ Horario semanal</h2>
+      <div class="kicker">Pulsa un plato para ver la <strong>receta paso a paso</strong>.</div>
+      <table id="menu"></table>
+      <div class="legend">Comidas pensadas para saciedad con proteína + verdura + grasa saludable. Raciones orientativas: 700–850 kcal comida, 550–700 kcal cena; ajusta a apetito.</div>
+    </section>
+  </div>
+
+  <div class="note">💡 Batch cooking recomendado: asa el viernes por la tarde el <strong>pollo al horno con pimientos</strong> y cuece <strong>quinoa/arroz</strong> para tener bases listas 3–4 días.</div>
+
+  <footer class="small">⚠️ Seguridad con salmón crudo: usa "calidad sushi" y/o congela a -20 °C ≥24 h según normativa para prevenir anisakis. Si hay molestias digestivas, sustituye por huevo/carne magra ese día.</footer>
+</div>
+
+<div class="modal" id="modal">
+  <div class="dialog">
+    <header>
+      <h3 id="recetaTitle"></h3>
+      <button class="btn" onclick="closeModal()">Cerrar</button>
+    </header>
+    <div class="body">
+      <div id="recetaTags"></div>
+      <h4>Ingredientes</h4>
+      <ul id="recetaIngr"></ul>
+      <h4>Pasos</h4>
+      <ol id="recetaPasos"></ol>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ING = {
+    proteinas:[
+      'Pechuga de pollo (1.2 kg)','Pavo filete (800 g)','Huevos camperos (18 u)','Salmón para sushi (600 g)','Yogur natural/greco (6 ud)','Queso fresco (opcional)'
+    ],
+    verduras:[
+      'Tomate rama/pera (1.5 kg)','Calabacín (4 ud)','Berenjena (3 ud)','Pimiento rojo y verde (4 ud)','Pepino (3 ud)','Cebolla morada (2 ud)','Ajo (1 cabeza)','Espinacas/mezclum (3 bolsas)','Lechuga romana (1)','Judías verdes (600 g)','Hierbas: albahaca, perejil','Limón/lima (6 ud)'
+    ],
+    frutas:[
+      'Melón (1/2)','Sandía (1/4)','Higos (8 ud)','Uvas (500 g)','Melocotones/nectarinas (4 ud)','Aguacate (6 ud)'
+    ],
+    otros:[
+      'AOVE','Vinagre de manzana/balsámico','Mostaza Dijon','Avena (copos finos)','Chía (100 g)','Quinoa (500 g)','Arroz integral (500 g)','Garbanzos cocidos (2 botes)','Almendras (200 g)','Nueces (200 g)','Semillas de calabaza (100 g)','Tortitas de maíz/arroz (opc.)','Especias: cúrcuma, pimienta, pimentón, comino'
+    ]
+  };
+
+  const REC = {
+    'desayuno-overnight':{
+      t:'Avena remojada (overnight) con chía e higo',
+      tags:['Desayuno','5 min prep','Frío'],
+      ing:['60 g avena fina','180 ml leche o bebida vegetal','10 g chía','2 higos frescos','15 g nueces','Canela (opcional)'],
+      pasos:[
+        'En tarro: mezcla avena, leche y chía. Añade una pizca de canela si te gusta.',
+        'Tapa y refrigera mínimo 4 h (ideal toda la noche) hasta que espese.',
+        'Antes de comer, corta los higos, pica las nueces y colócalos por encima.',
+        'Si quedó muy denso, suelta con 1–2 cucharadas de leche fría.'
+      ]
+    },
+    'desayuno-yogur-melon':{
+      t:'Yogur con melón y almendras',
+      tags:['Desayuno','2 min','Alta saciedad'],
+      ing:['200 g yogur natural','200 g melón en dados','20 g almendras'],
+      pasos:[
+        'Sirve el yogur en un bol.',
+        'Añade el melón en dados bien frío.',
+        'Termina con almendras picadas (tuesta 3–4 min en sartén para más sabor).'
+      ]
+    },
+    'ensalada-pollo-aguacate':{
+      t:'Ensalada templada de pollo, tomate y aguacate',
+      tags:['Comida','20 min','Anti-inflamatoria'],
+      ing:['200 g pechuga de pollo','2 tomates medianos','1/2 aguacate grande','2 puñados de espinacas','1 cda AOVE','1/2 limón','Sal y pimienta'],
+      pasos:[
+        'Seca la pechuga y córtala a lo largo para igualar grosor.',
+        'Marina 5–10 min con AOVE, sal, pimienta y ralladura de medio limón.',
+        'Plancha muy caliente: 3–4 min por lado sin mover para buen dorado.',
+        'Reposo 3 min y corta en lonchas finas (retiene jugos).',
+        'Corta el tomate en gajos y el aguacate en láminas.',
+        'Monta base de espinacas, añade pollo, tomate y aguacate.',
+        'Aliña con el jugo de 1/2 limón y un hilo de AOVE. Ajusta sal.'
+      ]
+    },
+    'sushi-bowl-salmon':{
+      t:'Sushi bowl de salmón (poke estilo casero)',
+      tags:['Cena','15 min','Calidad sushi'],
+      ing:['120–150 g salmón calidad sushi','120 g arroz integral o quinoa cocida','1/2 pepino','1/2 aguacate','1/4 cebolla morada','1 cdita sésamo','2 cdas salsa (soja baja en sal + lima + 1 cdita AOVE)'],
+      pasos:[
+        'Asegura salmón calidad sushi o previamente congelado 24–48 h a -20 °C.',
+        'Corta el salmón frío en dados de 1,5 cm con cuchillo muy afilado.',
+        'Corta pepino en medias lunas, cebolla en pluma fina y aguacate en dados.',
+        'En bol: base de arroz/quinoa templado o frío.',
+        'Coloca salmón y verduras por secciones. Espolvorea sésamo.',
+        'Mezcla la salsa en un cuenco y vierte justo antes de comer.'
+      ]
+    },
+    'pavo-calabacin':{
+      t:'Pavo a la plancha con calabacín y limón',
+      tags:['Comida','20 min','Alta proteína'],
+      ing:['200 g filetes de pavo','1 calabacín mediano','1 diente de ajo','1 cda AOVE','1/2 limón','Pimentón dulce','Sal y pimienta'],
+      pasos:[
+        'Corta el calabacín en medias lunas de 0,5 cm.',
+        'Saltea 6–8 min con 1 cda AOVE y sal hasta dorado ligero; reserva.',
+        'Marina el pavo con ajo picado, pimentón, sal, pimienta y zumo de 1/2 limón (10 min).',
+        'Plancha muy caliente 2–3 min por lado (que quede jugoso).',
+        'Sirve el pavo sobre el calabacín, exprime unas gotas extra de limón.'
+      ]
+    },
+    'ensalada-espinaca-higos':{
+      t:'Ensalada de espinacas, higos, nueces y queso fresco',
+      tags:['Cena','10 min','Temporada BCN'],
+      ing:['2 puñados espinacas','2–3 higos','20 g nueces','80 g queso fresco (opcional)','1 cda AOVE','1 cda balsámico','Pizca de sal'],
+      pasos:[
+        'Lava y seca las espinacas; colócalas en fuente.',
+        'Abre los higos en cuartos; tuesta ligeramente las nueces.',
+        'Reparte queso en dados (si usas).',
+        'Emulsiona AOVE, balsámico y sal; aliña justo antes de servir.'
+      ]
+    },
+    'huevos-espinacas-pimiento':{
+      t:'Huevos revueltos con espinacas y pimiento',
+      tags:['Comida','12 min','Low carb'],
+      ing:['3 huevos','1/2 pimiento rojo','2 puñados espinacas','1 cda AOVE','1/4 cdita cúrcuma','Sal y pimienta'],
+      pasos:[
+        'Pica el pimiento en daditos; saltea 5–6 min con AOVE y sal.',
+        'Añade espinacas y cocina 1–2 min hasta que bajen volumen.',
+        'Bate huevos con cúrcuma, sal y pimienta.',
+        'Vierte y remueve suave a fuego medio-bajo hasta cuajar cremoso (2–3 min).'
+      ]
+    },
+    'berenjena-asada':{
+      t:'Berenjena asada con tomate, ajo y almendras',
+      tags:['Cena','30–35 min','Horno/airfryer'],
+      ing:['1 berenjena grande','1 tomate maduro','1 diente de ajo','20 g almendras','1 cda AOVE','Perejil','Sal'],
+      pasos:[
+        'Precalienta horno a 200 °C (airfryer 180 °C).',
+        'Corta la berenjena en rodajas de 1 cm; sala y pincela con AOVE.',
+        'Hornea 20–25 min (airfryer 15–18) hasta tierna y dorada.',
+        'Corta el tomate en dados pequeños; pica el ajo y el perejil.',
+        'Tuesta las almendras 3–4 min en sartén y pica grosero.',
+        'Mezcla tomate con ajo, sal y 1 cdita AOVE; sirve sobre la berenjena.',
+        'Termina con almendra tostada y perejil.'
+      ]
+    },
+    'ensalada-salmon-aguacate':{
+      t:'Ensalada fresca de salmón sushi, aguacate y pepino',
+      tags:['Comida','15 min','Fresco'],
+      ing:['120–150 g salmón calidad sushi','1/2 aguacate','1/2 pepino','Mezclum/lechuga','1/4 cebolla morada','1 cda AOVE','Zumo de 1/2 lima','Sal'],
+      pasos:[
+        'Corta el salmón en láminas finas o dados; mantenlo frío.',
+        'Lamina el pepino y la cebolla muy fino; corta el aguacate.',
+        'Dispón una base de hojas verdes.',
+        'Coloca el salmón, el pepino, la cebolla y el aguacate.',
+        'Aliña con AOVE, lima y una pizca de sal; mezcla suavemente.'
+      ]
+    },
+    'tortilla-calabacin':{
+      t:'Tortilla jugosa de calabacín',
+      tags:['Cena','20 min','Clásico ligero'],
+      ing:['3 huevos','1 calabacín mediano','1/4 cebolla (opcional)','1 cda AOVE','Sal'],
+      pasos:[
+        'Ralla o corta fino el calabacín; sala ligeramente y deja 5 min.',
+        'Pocha el calabacín (y cebolla) 10–12 min con poco AOVE a fuego medio; escurre bien.',
+        'Bate los huevos con una pizca de sal y mezcla con el calabacín escurrido.',
+        'Cuaja en sartén antiadherente 2–3 min por lado a fuego medio-bajo para que quede jugosa.'
+      ]
+    },
+    'pollo-horno-pimientos':{
+      t:'Pollo al horno con pimientos y limón',
+      tags:['Comida','40–45 min','Batch'],
+      ing:['300 g pechuga o contramuslo sin piel','1 pimiento rojo + 1 verde','2 dientes de ajo','1 limón','1 cda AOVE','1 cdita pimentón','Sal y pimienta'],
+      pasos:[
+        'Precalienta el horno a 200 °C.',
+        'En bandeja: pimientos en tiras, pollo, ajo laminado, pimentón, sal y pimienta.',
+        'Riega con AOVE y el zumo de medio limón; coloca el otro medio en rodajas encima.',
+        'Hornea 30–40 min; remueve a mitad. Debe dorar y quedar jugoso.',
+        'Deja reposar 5 min y sirve con sus jugos.'
+      ]
+    },
+    'crema-fria-calabacin':{
+      t:'Crema fría de calabacín con almendra',
+      tags:['Cena','15 min','Thermomix/batidora'],
+      ing:['2 calabacines medianos','1/2 cebolla','25 g almendras','1 cda AOVE','Sal','200–300 ml agua fría/hielo'],
+      pasos:[
+        'Pocha cebolla y calabacín troceados 8–10 min (microondas 8 min tapado o cazo con poca agua).',
+        'Tritura con almendras, AOVE y 200 ml de agua fría hasta textura sedosa.',
+        'Ajusta sal y textura añadiendo más agua si hace falta. Sirve muy fría.'
+      ]
+    },
+    'ensalada-melon-nueces':{
+      t:'Ensalada de melón, aguacate y nueces',
+      tags:['Comida','10 min','Refrescante'],
+      ing:['250 g melón','1/2 aguacate','20 g nueces','Hierbabuena','1 cda AOVE','Zumo de 1/2 lima','Pizca de sal'],
+      pasos:[
+        'Corta el melón en dados y el aguacate en láminas.',
+        'Tuesta las nueces 2–3 min para potenciar sabor.',
+        'Mezcla todo con hojas de hierbabuena.',
+        'Aliña con AOVE, lima y una pizca de sal.'
+      ]
+    },
+    'huevos-espinacas-aguacate':{
+      t:'Huevos con espinacas y aguacate',
+      tags:['Comida/Cena','12 min','Muy saciante'],
+      ing:['2–3 huevos','2 puñados espinacas','1/2 aguacate','1 cda AOVE','Pimienta y sal'],
+      pasos:[
+        'Saltea las espinacas 2–3 min con AOVE y pizca de sal.',
+        'Haz los huevos (plancha o escalfados) al punto que prefieras.',
+        'Sirve con medio aguacate, pimienta negra y un hilo de AOVE.'
+      ]
+    },
+    'ensalada-pavo-tomate':{
+      t:'Ensalada de pavo, tomate y pepino',
+      tags:['Cena','12 min','Alta proteína'],
+      ing:['150–200 g filete de pavo','2 tomates','1/2 pepino','Lechuga romana','1 cda AOVE','1 cda vinagre','Sal'],
+      pasos:[
+        'Plancha el pavo 2–3 min por lado con sal y pimienta; corta en tiras.',
+        'Corta el tomate en gajos y el pepino en medias lunas.',
+        'Mezcla con lechuga en una fuente, añade el pavo.',
+        'Aliña con AOVE, vinagre y sal justo antes de servir.'
+      ]
+    }
+  };
+
+  const MENU = [
+    ['desayuno-overnight','ensalada-pollo-aguacate','sushi-bowl-salmon'],
+    ['desayuno-yogur-melon','pavo-calabacin','ensalada-espinaca-higos'],
+    ['desayuno-overnight','huevos-espinacas-pimiento','berenjena-asada'],
+    ['desayuno-yogur-melon','ensalada-salmon-aguacate','tortilla-calabacin'],
+    ['desayuno-overnight','pollo-horno-pimientos','crema-fria-calabacin'],
+    ['desayuno-yogur-melon','ensalada-melon-nueces','sushi-bowl-salmon'],
+    ['desayuno-overnight','huevos-espinacas-aguacate','ensalada-pavo-tomate']
+  ];
+
+  const el = sel=>document.querySelector(sel);
+  const box = (name)=>`<label><input type="checkbox"> <span>${name}</span></label>`;
+
+  function renderList(id, items, counterId){
+    const cont = el('#'+id);
+    cont.innerHTML = items.map(box).join('');
+    cont.querySelectorAll('input').forEach(inp=>{
+      inp.addEventListener('change',()=>{
+        inp.parentElement.classList.toggle('done', inp.checked);
+        updateCounters();
+      });
+    });
+    if(counterId) el('#'+counterId).textContent = items.length + ' ítems';
+  }
+
+  function updateCounters(){
+    const counts = {
+      prot: el('#proteinas').querySelectorAll('input:checked').length,
+      ver: el('#verduras').querySelectorAll('input:checked').length,
+      fru: el('#frutas').querySelectorAll('input:checked').length,
+      oth: el('#otros').querySelectorAll('input:checked').length,
+    };
+    el('#cnt-prot').textContent = counts.prot + '/' + ING.proteinas.length;
+    el('#cnt-ver').textContent = counts.ver + '/' + ING.verduras.length;
+    el('#cnt-fru').textContent = counts.fru + '/' + ING.frutas.length;
+    el('#cnt-oth').textContent = counts.oth + '/' + ING.otros.length;
+  }
+
+  function renderMenu(){
+    const dias = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+    const comidas = ['Desayuno','Comida','Cena'];
+    let html = '<tr><th>Día</th>' + comidas.map(c=>`<th>${c}</th>`).join('') + '</tr>';
+    MENU.forEach((fila, i)=>{
+      html += `<tr><td><strong>${dias[i]}</strong></td>` + fila.map(key=>{
+        const r = REC[key];
+        return `<td><a href="#" data-key="${key}">${r.t}</a></td>`;
+      }).join('') + '</tr>';
+    });
+    el('#menu').innerHTML = html;
+    el('#menu').querySelectorAll('a').forEach(a=>a.addEventListener('click', (e)=>{
+      e.preventDefault();
+      openRecipe(a.dataset.key);
+    }));
+  }
+
+  function openRecipe(key){
+    const r = REC[key];
+    if(!r) return;
+    el('#recetaTitle').textContent = r.t;
+    el('#recetaTags').innerHTML = r.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+    el('#recetaIngr').innerHTML = r.ing.map(i=>`<li>${i}</li>`).join('');
+    el('#recetaPasos').innerHTML = r.pasos.map(p=>`<li>${p}</li>`).join('');
+    el('#modal').classList.add('open');
+  }
+  function closeModal(){ el('#modal').classList.remove('open'); }
+  window.closeModal = closeModal;
+
+  document.addEventListener('click', (e)=>{
+    if(e.target.id==='markAll'){
+      document.querySelectorAll('.chk input').forEach(i=>{ i.checked=true; i.parentElement.classList.add('done'); });
+      updateCounters();
+    }
+    if(e.target.id==='unmarkAll'){
+      document.querySelectorAll('.chk input').forEach(i=>{ i.checked=false; i.parentElement.classList.remove('done'); });
+      updateCounters();
+    }
+    if(e.target.classList.contains('modal')){ closeModal(); }
+  });
+
+  renderList('proteinas', ING.proteinas, 'cnt-prot');
+  renderList('verduras', ING.verduras, 'cnt-ver');
+  renderList('frutas', ING.frutas, 'cnt-fru');
+  renderList('otros', ING.otros, 'cnt-oth');
+  updateCounters();
+  renderMenu();
+</script>
+</body>
+</html>
