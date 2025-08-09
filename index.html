@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AquaPro Fontanería | Reparaciones urgentes y mantenimiento</title>
+  <meta name="description" content="Empresa de fontanería: urgencias 24/7, reparaciones de fugas, desatascos, instalaciones de baños y cocinas. Servicio profesional y rápido." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind via CDN for quick iteration on Hostinger -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{
+      --brand-600:#0E7490; /* cyan-700 */
+      --brand-700:#155E75; /* cyan-800 */
+      --brand-800:#0C4A6E; /* sky-900-ish */
+      --accent:#22D3EE; /* cyan-400 */
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    /* Simple slider */
+    .slider { position: relative; overflow: hidden; }
+    .slides { display: flex; transition: transform .7s ease; }
+    .slide { min-width: 100%; height: 70vh; position: relative; }
+    .slide img { width:100%; height:100%; object-fit: cover; filter: brightness(.7); }
+    .slide .overlay { position:absolute; inset:0; display:grid; place-items:center; padding:1rem; }
+    .indicator { width:10px; height:10px; border-radius:9999px; background:#fff; opacity:.4; }
+    .indicator.active { opacity:1; }
+    /* Glass card */
+    .glass { backdrop-filter: saturate(180%) blur(8px); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);}    
+    /* Subtle shadow */
+    .soft-shadow{ box-shadow: 0 10px 30px rgba(0,0,0,.15);}  
+  </style>
+</head>
+<body class="text-slate-800">
+  <!-- Top bar -->
+  <header class="bg-slate-950 text-white text-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-2">
+      <p class="hidden md:block">Urgencias 24/7 • Respuesta media &lt; 45 min</p>
+      <a href="tel:+34937600000" class="font-semibold tracking-wide flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.09 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.31 1.78.57 2.63a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.45-1.14a2 2 0 0 1 2.11-.45c.85.26 1.73.45 2.63.57A2 2 0 0 1 22 16.92z"/></svg> Llámanos: <span class="font-extrabold">93 760 0000</span></a>
+    </div>
+  </header>
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
+      <a href="#" class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-[var(--brand-700)] text-white font-black">A</span>
+        <span class="font-extrabold text-xl text-slate-900">AquaPro<span class="text-[var(--accent)]">.</span></span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 font-medium">
+        <a href="#servicios" class="hover:text-[var(--brand-700)]">Trabajos</a>
+        <a href="#about" class="hover:text-[var(--brand-700)]">Quiénes somos</a>
+        <a href="#ubicacion" class="hover:text-[var(--brand-700)]">Dónde estamos</a>
+        <a href="#contacto" class="hover:text-[var(--brand-700)]">Contacto</a>
+        <a href="tel:+34937600000" class="ml-2 inline-flex items-center gap-2 bg-[var(--brand-700)] hover:bg-[var(--brand-800)] text-white px-4 py-2 rounded-xl soft-shadow">Urgencias 24/7</a>
+      </div>
+      <button id="menuBtn" class="md:hidden inline-flex items-center gap-2 px-3 py-2 rounded-xl border"><span>Menú</span></button>
+    </div>
+    <div id="mobileMenu" class="md:hidden hidden border-t bg-white">
+      <div class="max-w-7xl mx-auto px-4 py-3 grid gap-3">
+        <a href="#servicios" class="py-2">Trabajos</a>
+        <a href="#about" class="py-2">Quiénes somos</a>
+        <a href="#ubicacion" class="py-2">Dónde estamos</a>
+        <a href="#contacto" class="py-2">Contacto</a>
+        <a href="tel:+34937600000" class="py-2 inline-flex items-center gap-2 text-white bg-[var(--brand-700)] px-4 rounded-xl">Urgencias 24/7</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SLIDER -->
+  <section class="slider" aria-label="Slider de portada">
+    <div class="slides" id="slides">
+      <!-- Slide 1 -->
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1604014237800-1c9102c82d64?q=80&w=1600&auto=format&fit=crop" alt="Tuberías y herramientas de fontanero" />
+        <div class="overlay">
+          <div class="glass rounded-2xl p-8 md:p-12 text-center text-white max-w-3xl soft-shadow">
+            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">Fontanería profesional en <span class="text-[var(--accent)]">Barcelona</span></h1>
+            <p class="mt-4 text-lg md:text-xl">Fugas, desatascos, cambios de grifería, instalaciones de baños y cocinas. ¡Llegamos rápido y lo dejamos perfecto!</p>
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a href="#contacto" class="bg-white text-slate-900 font-semibold px-6 py-3 rounded-xl">Solicitar presupuesto</a>
+              <a href="tel:+34937600000" class="bg-[var(--brand-700)] text-white font-semibold px-6 py-3 rounded-xl">Llamar ahora</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 2 -->
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1564177610947-5dcae6d6b0f0?q=80&w=1600&auto=format&fit=crop" alt="Desatasco profesional de tuberías" />
+        <div class="overlay">
+          <div class="glass rounded-2xl p-8 md:p-12 text-center text-white max-w-3xl soft-shadow">
+            <h2 class="text-3xl md:text-5xl font-extrabold">Urgencias <span class="text-[var(--accent)]">24/7</span></h2>
+            <p class="mt-4 text-lg md:text-xl">Atención inmediata para averías y emergencias de agua. Respuesta media &lt; 45 minutos.</p>
+            <a href="#contacto" class="inline-block mt-6 bg-white text-slate-900 font-semibold px-6 py-3 rounded-xl">Escríbenos</a>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 3 -->
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1617802690992-15d93263a731?q=80&w=1600&auto=format&fit=crop" alt="Instalación de baño moderno" />
+        <div class="overlay">
+          <div class="glass rounded-2xl p-8 md:p-12 text-center text-white max-w-3xl soft-shadow">
+            <h2 class="text-3xl md:text-5xl font-extrabold">Calidad y garantía</h2>
+            <p class="mt-4 text-lg md:text-xl">Trabajamos con materiales de primera y ofrecemos garantía por escrito en cada servicio.</p>
+            <a href="#servicios" class="inline-block mt-6 bg-white text-slate-900 font-semibold px-6 py-3 rounded-xl">Ver trabajos</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Controls -->
+    <div class="absolute inset-x-0 bottom-6 flex items-center justify-center gap-3">
+      <button class="indicator" aria-label="Ir al slide 1" data-slide="0"></button>
+      <button class="indicator" aria-label="Ir al slide 2" data-slide="1"></button>
+      <button class="indicator" aria-label="Ir al slide 3" data-slide="2"></button>
+    </div>
+  </section>
+
+  <!-- Trust bar -->
+  <section class="bg-[var(--brand-700)] text-white">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 px-4 py-8">
+      <div class="flex items-center gap-3"><span class="text-3xl">⚡</span><p><span class="font-bold">Rápidos</span><br><span class="text-white/80">Llegamos en el día</span></p></div>
+      <div class="flex items-center gap-3"><span class="text-3xl">🛠️</span><p><span class="font-bold">Profesionales</span><br><span class="text-white/80">Técnicos certificados</span></p></div>
+      <div class="flex items-center gap-3"><span class="text-3xl">💬</span><p><span class="font-bold">Claridad</span><br><span class="text-white/80">Precio cerrado</span></p></div>
+      <div class="flex items-center gap-3"><span class="text-3xl">✅</span><p><span class="font-bold">Garantía</span><br><span class="text-white/80">Por escrito</span></p></div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section id="servicios" class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <header class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">Trabajos que realizamos</h2>
+        <p class="mt-3 text-slate-600 max-w-3xl mx-auto">Servicio integral para hogares, comunidades y negocios. Si no ves lo que necesitas, consúltanos.</p>
+      </header>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card -->
+        <article class="rounded-2xl border p-6 hover:shadow-lg transition">
+          <h3 class="font-bold text-xl">Reparación de fugas</h3>
+          <p class="mt-2 text-slate-600">Detección y reparación sin obras cuando es posible. Pruebas de presión.</p>
+        </article>
+        <article class="rounded-2xl border p-6 hover:shadow-lg transition">
+          <h3 class="font-bold text-xl">Desatascos</h3>
+          <p class="mt-2 text-slate-600">Desatasco de fregaderos, WC, bajantes y arquetas. Equipo hidrojet.</p>
+        </article>
+        <article class="rounded-2xl border p-6 hover:shadow-lg transition">
+          <h3 class="font-bold text-xl">Calentadores y termos</h3>
+          <p class="mt-2 text-slate-600">Instalación, mantenimiento y sustitución de ACS. Revisiones.</p>
+        </article>
+        <article class="rounded-2xl border p-6 hover:shadow-lg transition">
+          <h3 class="font-bold text-xl">Baños y cocinas</h3>
+          <p class="mt-2 text-slate-600">Reformas parciales, cambio de grifería, sanitarios y muebles.</p>
+        </article>
+        <article class="rounded-2xl border p-6 hover:shadow-lg transition">
+          <h3 class="font-bold text-xl">Instalaciones completas</h3>
+          <p class="mt-2 text-slate-600">Obra nueva y reformas con materiales certificados y garantía.</p>
+        </article>
+        <article class="rounded-2xl border p-6 hover:shadow-lg transition">
+          <h3 class="font-bold text-xl">Mantenimiento</h3>
+          <p class="mt-2 text-slate-600">Planes para comunidades y locales. Inspecciones preventivas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre nosotros -->
+  <section id="about" class="bg-slate-50 py-16">
+    <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">Quiénes somos</h2>
+        <p class="mt-4 text-slate-700 leading-relaxed">En <strong>AquaPro</strong> llevamos más de 10 años resolviendo averías e instalaciones de fontanería en Barcelona y alrededores. Nuestro equipo está formado por técnicos certificados que trabajan con <em>buenas prácticas</em>, materiales de calidad y total transparencia en el presupuesto.</p>
+        <ul class="mt-6 space-y-2 text-slate-700">
+          <li>• Certificados y asegurados</li>
+          <li>• Atención de urgencias 24/7</li>
+          <li>• Garantía por escrito en cada trabajo</li>
+        </ul>
+      </div>
+      <figure class="rounded-2xl overflow-hidden soft-shadow border">
+        <img src="https://images.unsplash.com/photo-1599132325355-212b8962a3c6?q=80&w=1400&auto=format&fit=crop" alt="Equipo de fontaneros trabajando" class="w-full h-[420px] object-cover" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- Dónde estamos -->
+  <section id="ubicacion" class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 text-center">Dónde estamos</h2>
+      <p class="mt-3 text-slate-600 text-center">C/ Ejemplo 123, 08001 Barcelona • Atendemos Barcelona y área metropolitana</p>
+      <div class="mt-8 rounded-2xl overflow-hidden soft-shadow border">
+        <!-- Google Maps embed (puedes sustituir por tu ubicación exacta) -->
+        <iframe title="Mapa de ubicación" src="https://www.google.com/maps?q=Barcelona&output=embed" width="100%" height="450" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="bg-slate-50 py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <header class="text-center mb-10">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">Pide presupuesto sin compromiso</h2>
+        <p class="mt-3 text-slate-600">Te respondemos lo antes posible. También puedes escribir por WhatsApp o llamar.</p>
+      </header>
+      <div class="grid lg:grid-cols-2 gap-10 items-start">
+        <form id="contactForm" class="rounded-2xl bg-white p-6 md:p-8 border soft-shadow">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium">Nombre</label>
+              <input required type="text" name="nombre" class="mt-1 w-full rounded-xl border px-3 py-2" placeholder="Tu nombre"/>
+            </div>
+            <div>
+              <label class="block text-sm font-medium">Teléfono</label>
+              <input required type="tel" name="telefono" class="mt-1 w-full rounded-xl border px-3 py-2" placeholder="600 000 000"/>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium">Email</label>
+              <input type="email" name="email" class="mt-1 w-full rounded-xl border px-3 py-2" placeholder="tucorreo@ejemplo.com"/>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium">Mensaje</label>
+              <textarea required name="mensaje" rows="4" class="mt-1 w-full rounded-xl border px-3 py-2" placeholder="Cuéntanos qué necesitas..."></textarea>
+            </div>
+          </div>
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button type="submit" class="bg-[var(--brand-700)] hover:bg-[var(--brand-800)] text-white font-semibold px-6 py-3 rounded-xl">Enviar</button>
+            <a href="https://wa.me/34600000000" target="_blank" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border">WhatsApp</a>
+          </div>
+          <p id="formMsg" class="mt-4 text-sm text-slate-600"></p>
+        </form>
+        <div class="grid gap-6">
+          <div class="rounded-2xl p-6 bg-white border soft-shadow">
+            <h3 class="font-bold text-xl">Datos de contacto</h3>
+            <p class="mt-2">Tel: <a href="tel:+34937600000" class="text-[var(--brand-700)] font-semibold">93 760 0000</a></p>
+            <p>Email: <a href="mailto:info@aquapro.es" class="text-[var(--brand-700)] font-semibold">info@aquapro.es</a></p>
+            <p>Horario: Lun–Vie 8:00–20:00 • Urgencias 24/7</p>
+          </div>
+          <div class="rounded-2xl p-6 bg-white border soft-shadow">
+            <h3 class="font-bold text-xl">Preguntas frecuentes</h3>
+            <details class="mt-3">
+              <summary class="font-medium cursor-pointer">¿Cobráis desplazamiento?</summary>
+              <p class="mt-2 text-slate-600">En Barcelona ciudad, el desplazamiento está incluido en la visita. Fuera de la ciudad, se presupuesta según distancia.</p>
+            </details>
+            <details class="mt-3">
+              <summary class="font-medium cursor-pointer">¿Dais garantía?</summary>
+              <p class="mt-2 text-slate-600">Sí, entregamos garantía por escrito según el tipo de trabajo realizado.</p>
+            </details>
+            <details class="mt-3">
+              <summary class="font-medium cursor-pointer">¿Cómo trabajáis los presupuestos?</summary>
+              <p class="mt-2 text-slate-600">Tras una visita o con fotos/vídeo, enviamos presupuesto cerrado y calendarizamos la intervención.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <div class="rounded-3xl bg-gradient-to-r from-[var(--brand-800)] to-[var(--brand-700)] text-white p-10 md:p-16 soft-shadow">
+        <h2 class="text-3xl md:text-4xl font-extrabold">¿Tienes una avería ahora mismo?</h2>
+        <p class="mt-3 text-white/90">Llámanos y un técnico te atiende al momento.</p>
+        <a href="tel:+34937600000" class="inline-block mt-6 bg-white text-slate-900 font-semibold px-6 py-3 rounded-xl">Llamar al 93 760 0000</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-white">
+    <div class="max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-[var(--brand-700)] text-white font-black">A</span>
+          <span class="font-extrabold text-lg">AquaPro<span class="text-[var(--accent)]">.</span></span>
+        </div>
+        <p class="mt-3 text-white/70">Fontanería en Barcelona. Urgencias 24/7, reparaciones e instalaciones.</p>
+      </div>
+      <div>
+        <h4 class="font-bold">Enlaces</h4>
+        <ul class="mt-3 space-y-2 text-white/80">
+          <li><a href="#servicios" class="hover:text-white">Trabajos</a></li>
+          <li><a href="#about" class="hover:text-white">Quiénes somos</a></li>
+          <li><a href="#ubicacion" class="hover:text-white">Dónde estamos</a></li>
+          <li><a href="#contacto" class="hover:text-white">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold">Contacto</h4>
+        <ul class="mt-3 space-y-2 text-white/80">
+          <li>Tel: 93 760 0000</li>
+          <li>Email: info@aquapro.es</li>
+          <li>Dirección: C/ Ejemplo 123, 08001 Barcelona</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold">Legal</h4>
+        <ul class="mt-3 space-y-2 text-white/80">
+          <li><a href="#" class="hover:text-white">Aviso legal</a></li>
+          <li><a href="#" class="hover:text-white">Política de privacidad</a></li>
+          <li><a href="#" class="hover:text-white">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 py-6 text-center text-white/60 text-sm">© <span id="year"></span> AquaPro Fontanería. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if(menuBtn){
+      menuBtn.addEventListener('click',()=> mobileMenu.classList.toggle('hidden'));
+    }
+
+    // Slider logic
+    const slides = document.getElementById('slides');
+    const indicators = document.querySelectorAll('.indicator');
+    let current = 0;
+
+    function goTo(n){
+      current = (n + indicators.length) % indicators.length;
+      slides.style.transform = `translateX(-${current*100}%)`;
+      indicators.forEach((el,i)=> el.classList.toggle('active', i===current));
+    }
+
+    indicators.forEach(btn=> btn.addEventListener('click', ()=> goTo(parseInt(btn.dataset.slide))));
+
+    let timer = setInterval(()=> goTo(current+1), 6000);
+    // pause on hover
+    slides.parentElement.addEventListener('mouseenter', ()=> clearInterval(timer));
+    slides.parentElement.addEventListener('mouseleave', ()=> timer = setInterval(()=> goTo(current+1), 6000));
+    goTo(0);
+
+    // Contact form (front-end only)
+    const form = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      // You can replace this with your backend endpoint (PHP) on Hostinger.
+      formMsg.textContent = 'Gracias. Hemos recibido tu mensaje y te contactaremos pronto.';
+      form.reset();
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
